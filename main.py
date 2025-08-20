@@ -1,6 +1,6 @@
 # main.py
-from langchain_ollama.llms import OllamaLLM
-from langchain_core.prompts import ChatPromptTemplate
+from langchain_ollama.llms import OllamaLLM # type: ignore
+from langchain_core.prompts import ChatPromptTemplate # type: ignore
 from vector import retriever
 
 # Load model

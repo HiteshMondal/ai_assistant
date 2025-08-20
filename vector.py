@@ -1,7 +1,7 @@
-from langchain_ollama import OllamaEmbeddings
-from langchain_chroma import Chroma
-from langchain_core.documents import Document
-import pandas as pd
+from langchain_ollama import OllamaEmbeddings # type: ignore
+from langchain_chroma import Chroma # type: ignore
+from langchain_core.documents import Document # type: ignore
+import pandas as pd # type: ignore
 import os
 
 # Load dataset
