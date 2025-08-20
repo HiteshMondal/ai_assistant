@@ -1,9 +1,12 @@
+# main.py
 from langchain_ollama.llms import OllamaLLM
 from langchain_core.prompts import ChatPromptTemplate
 from vector import retriever
 
+# Load model
 model = OllamaLLM(model="tinyllama", temperature=0.1)
 
+# Prompt template
 template = """
 You are a helpful assistant. Answer the following question: {question}
 Here is some review data: {reviews}
@@ -17,7 +20,11 @@ while True:
     if question.lower() == 'exit':
         break
 
-    reviews = retriever.invoke({"query": question})
+    # Fetch review data from retriever
+    docs = retriever.invoke(question)
+    reviews_text = "\n".join([d.page_content for d in docs]) if docs else "No relevant reviews found."
 
-    result = chain.invoke({"reviews": "The product is great! I love it. The service was excellent.", "question": "What do people think about the product?"})
-    print(result)
+    # Pass user’s actual question and retrieved reviews
+    result = chain.invoke({"reviews": reviews_text, "question": question})
+
+    print("\nAnswer:", result, "\n")
